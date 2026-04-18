@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kippelemente und Pariser Klimabkommen – Tiago und Aaron</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #e67e22;
+            --success-color: #27ae60;
+            --warning-color: #f1c40f;
+            --danger-color: #c0392b;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-color: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: var(--card-bg);
+            padding: 2rem 1rem;
+            text-align: center;
+            border-bottom: 3px solid var(--primary-color);
+            margin-bottom: 2rem;
+        }
+
+        .sub-header {
+            font-size: 0.9rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        h1 {
+            margin: 0;
+            color: var(--primary-color);
+            font-size: 2.2rem;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        section {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+
+        /* Start Screen */
+        #start-screen {
+            text-align: center;
+        }
+
+        .input-group {
+            margin: 2rem 0;
+        }
+
+        input[type="text"] {
+            padding: 0.8rem;
+            font-size: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            width: 250px;
+            max-width: 80%;
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            font-size: 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: #34495e;
+        }
+
+        /* Quiz Layout */
+        .hidden {
+            display: none;
+        }
+
+        .player-info {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .tipping-element {
+            border-bottom: 1px solid #eee;
+            padding: 1.5rem 0;
+        }
+
+        .tipping-element:last-child {
+            border-bottom: none;
+        }
+
+        .element-title {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .description {
+            font-size: 0.95rem;
+            color: #555;
+            margin-bottom: 1rem;
+        }
+
+        .input-row {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        input[type="range"] {
+            flex-grow: 1;
+            cursor: pointer;
+        }
+
+        .value-display {
+            font-weight: bold;
+            min-width: 60px;
+            background: #eee;
+            padding: 4px 8px;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        /* Feedback Styles */
+        .feedback {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 6px;
+            display: none;
+        }
+
+        .feedback-treffer { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .feedback-nah { background-color: #fff3cd; color: #856404; border: 1px solid #ffeeba; }
+        .feedback-weit { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+
+        /* Paris Info Section */
+        .info-box {
+            background: #eef2f7;
+            border-left: 5px solid var(--primary-color);
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .info-box h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 1rem;
+            font-size: 0.85rem;
+            color: #777;
+            border-top: 1px solid #ddd;
+            margin-top: 3rem;
+        }
+
+        footer ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        footer li {
+            margin-bottom: 0.5rem;
+        }
+
+        .result-summary {
+            text-align: center;
+            padding: 2rem;
+            background: #f0f4f8;
+            border-radius: 10px;
+            margin-top: 2rem;
+        }
+
+        .total-points {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            display: block;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 1.6rem; }
+            .input-row { flex-direction: column; align-items: stretch; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="sub-header">Gymnasium Neufeld – Geografie – Tiago & Aaron</div>
+        <h1>Kippelemente und Pariser Klimabkommen</h1>
+    </header>
+
+    <main>
+        <!-- Startbildschirm -->
+        <section id="start-screen">
+            <p>Willkommen zum interaktiven Schätz-Quiz über die kritischen Schwellenwerte unseres Erdsystems.</p>
+            <div class="input-group">
+                <label for="username">Spielername:</label><br><br>
+                <input type="text" id="username" placeholder="Dein Name..." aria-label="Spielername">
+            </div>
+            <button onclick="startGame()">Spiel starten</button>
+        </section>
+
+        <!-- Quiz-Bereich -->
+        <section id="quiz-screen" class="hidden">
+            <div class="player-info">
+                <span>Spieler: <span id="display-name"></span></span>
+                <span id="score-display">Punkte: 0</span>
+            </div>
+
+            <div id="elements-container">
+                <!-- Kippelemente werden per JS geladen -->
+            </div>
+
+            <div style="text-align: center; margin-top: 2rem;">
+                <button id="evaluate-btn" onclick="evaluateQuiz()">Lösung anzeigen / auswerten</button>
+                <button id="reset-btn" class="hidden" onclick="resetQuiz()">Noch einmal spielen</button>
+            </div>
+
+            <div id="result-summary" class="result-summary hidden">
+                <h3>Ergebnis für <span id="summary-name"></span></h3>
+                <span class="total-points" id="points-value">0</span>
+                <p id="feedback-text"></p>
+            </div>
+        </section>
+
+        <!-- Paris Info -->
+        <section class="info-box">
+            <h3>Hintergrund: Das Pariser Abkommen</h3>
+            <p>
+                Das Pariser Klimabkommen von 2015 setzt das völkerrechtlich bindende Ziel, die globale Erwärmung auf <strong>deutlich unter 2 °C</strong> gegenüber vorindustriellen Werten zu begrenzen und Anstrengungen zu unternehmen, sie bei <strong>1,5 °C</strong> zu stoppen.
+            </p>
+            <p>
+                Wissenschaftliche Analysen zeigen jedoch, dass bereits bei einer Erwärmung zwischen 1,5 °C und 2 °C mehrere kritische Kippelemente im Erdsystem ihren Schwellenwert überschreiten könnten. Dies würde irreversible Prozesse auslösen, die das Klima weiter destabilisieren, unabhängig von menschlichen Emissionen.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p><strong>Quellen:</strong></p>
+        <ul>
+            <li>Armstrong McKay et al. (2022): „Exceeding 1.5 °C global warming could trigger multiple climate tipping points“, Science.</li>
+            <li>OECD (2022): „Climate Tipping Points: Insights for Effective Policy Action“.</li>
+            <li>Potsdam-Institut für Klimafolgenforschung (PIK): „Tipping Elements – big risks in the Earth System“.</li>
+        </ul>
+        <p>&copy; Tiago und Aaron – Geografie-Projekt 2026 - Kippelemente</p>
+    </footer>
+
+    <script>
+        const tippingElements = [
+            {
+                id: "groenland",
+                name: "Grönländischer Eisschild",
+                desc: "Ein massiver Eisschild, dessen vollständiges Abschmelzen über Jahrhunderte den Meeresspiegel um etwa 7 Meter ansteigen lassen würde.",
+                range: [1.5, 2.5],
+                rangeText: "1,5–2,5 °C"
+            },
+            {
+                id: "wais",
+                name: "Westantarktischer Eisschild (WAIS)",
+                desc: "Ein instabiler Eisschild, der zum grossen Teil unter dem Meeresspiegel liegt und besonders anfällig für warme Ozeanströmungen ist.",
+                range: [2.0, 3.0],
+                rangeText: "2,0–3,0 °C"
+            },
+            {
+                id: "arctic-ice",
+                name: "Arktischer Sommer-Meereis-Verlust",
+                desc: "Durch das Schwinden des hellen Eises absorbiert der dunkle Ozean mehr Wärme (Eis-Albedo-Rückkopplung), was die Erwärmung lokal massiv verstärkt.",
+                range: [1.5, 2.0],
+                rangeText: "1,5–2,0 °C"
+            },
+            {
+                id: "permafrost",
+                name: "Borealer Permafrost (abrupt)",
+                desc: "Das schnelle Auftauen gefrorener Böden setzt Methan und CO2 frei, was den Treibhauseffekt zusätzlich verstärkt.",
+                range: [1.5, 2.5],
+                rangeText: "1,5–2,5 °C"
+            },
+            {
+                id: "amazon",
+                name: "Amazonas-Regenwald-Dieback",
+                desc: "Kombination aus Erwärmung und Entwaldung könnte den Regenwald in eine trockene Savanne verwandeln und riesige Kohlenstoffmengen freisetzen.",
+                range: [2.0, 3.0],
+                rangeText: "2,0–3,0 °C"
+            },
+            {
+                id: "amoc",
+                name: "Atlantische Umwälzzirkulation (AMOC)",
+                desc: "Das 'Förderband' im Atlantik (inkl. Golfstrom) könnte sich abschwächen, was extreme Wetteränderungen in Europa zur Folge hätte.",
+                range: [2.0, 4.0],
+                rangeText: "2,0–4,0 °C"
+            },
+            {
+                id: "coral",
+                name: "Tropische Korallenriffe",
+                desc: "Korallen reagieren extrem empfindlich auf Wärme. Ein Verlust dieser Ökosysteme bedroht die marine Biodiversität massiv.",
+                range: [1.5, 1.5], // Spezialfall: bei 1.5 bedroht, bei 2 fast weg
+                rangeText: "1,5 °C (nahezu vollständiger Verlust bei 2,0 °C)"
+            },
+            {
+                id: "boreal-forest",
+                name: "Boreale Wälder",
+                desc: "Die nördlichen Nadelwälder leiden unter zunehmender Trockenheit, Bränden und Schädlingsbefall durch die Erwärmung.",
+                range: [3.0, 4.0],
+                rangeText: "3,0–4,0 °C"
+            },
+            {
+                id: "monsoon",
+                name: "Monsunsysteme (z.B. Indien)",
+                desc: "Änderungen in der Land-Meer-Temperaturdifferenz können jahrtausendealte Niederschlagsmuster stören, die für die Landwirtschaft essenziest sind.",
+                range: [3.0, 4.0],
+                rangeText: "3,0–4,0 °C"
+            },
+            {
+                id: "east-antarctica",
+                name: "Teile der Ostantarktis",
+                desc: "Galt lange als stabil, doch moderne Messungen zeigen potenzielle Instabilitäten in subglazialen Becken (z.B. Wilkes-Becken).",
+                range: [3.5, 5.0],
+                rangeText: "> 3,5 °C"
+            }
+        ];
+
+        let playerName = "";
+
+        function startGame() {
+            const nameInput = document.getElementById('username');
+            if (nameInput.value.trim() === "") {
+                alert("Bitte gib einen Spielernamen ein.");
+                return;
+            }
+            playerName = nameInput.value;
+            document.getElementById('display-name').innerText = playerName;
+            document.getElementById('summary-name').innerText = playerName;
+            
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            
+            renderElements();
+        }
+
+        function renderElements() {
+            const container = document.getElementById('elements-container');
+            container.innerHTML = "";
+
+            tippingElements.forEach((el, index) => {
+                const div = document.createElement('div');
+                div.className = "tipping-element";
+                div.innerHTML = `
+                    <label class="element-title" for="input-${el.id}">${index + 1}. ${el.name}</label>
+                    <p class="description">${el.desc}</p>
+                    <div class="input-row">
+                        <span>Deine Schätzung:</span>
+                        <input type="range" id="input-${el.id}" min="0" max="5" step="0.1" value="0" 
+                               oninput="document.getElementById('val-${el.id}').innerText = this.value + ' °C'">
+                        <span class="value-display" id="val-${el.id}">0 °C</span>
+                    </div>
+                    <div id="feedback-${el.id}" class="feedback"></div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function evaluateQuiz() {
+            let totalPoints = 0;
+
+            tippingElements.forEach(el => {
+                const userVal = parseFloat(document.getElementById(`input-${el.id}`).value);
+                const feedbackDiv = document.getElementById(`feedback-${el.id}`);
+                const [min, max] = el.range;
+                
+                let rating = "";
+                let points = 0;
+                let cssClass = "";
+
+                // Logik für Bewertung: Treffer wenn im Bereich oder max +/- 0.3 abweichend
+                // Da es oft Bereiche sind, prüfen wir die Distanz zum nächsten Rand des Bereichs
+                let distance = 0;
+                if (userVal < min) distance = min - userVal;
+                else if (userVal > max) distance = userVal - max;
+                else distance = 0;
+
+                if (distance === 0 || distance <= 0.31) {
+                    rating = "Treffer! Du hast den kritischen Bereich sehr gut eingeschätzt.";
+                    points = 3;
+                    cssClass = "feedback-treffer";
+                } else if (distance <= 0.81) {
+                    rating = "Nah dran. Die Wissenschaft sieht den Schwellenwert hier etwas anders.";
+                    points = 2;
+                    cssClass = "feedback-nah";
+                } else {
+                    rating = "Weit daneben. Dieser Kipppunkt ist deutlich früher oder später zu erwarten.";
+                    points = 0;
+                    cssClass = "feedback-weit";
+                }
+
+                totalPoints += points;
+                feedbackDiv.innerHTML = `
+                    <strong>Ergebnis:</strong> ${rating}<br>
+                    <strong>Wissenschaftliche Literatur:</strong> Wahrscheinlich im Bereich ${el.rangeText}.
+                `;
+                feedbackDiv.className = `feedback ${cssClass}`;
+                feedbackDiv.style.display = "block";
+                
+                // Deaktiviere Slider
+                document.getElementById(`input-${el.id}`).disabled = true;
+            });
+
+            // Summary anzeigen
+            document.getElementById('points-value').innerText = `${totalPoints} / 30`;
+            document.getElementById('score-display').innerText = `Punkte: ${totalPoints}`;
+            
+            let finalMsg = "";
+            if (totalPoints >= 25) finalMsg = "Exzellent! Du hast ein tiefes Verständnis für die Klimarisiken.";
+            else if (totalPoints >= 15) finalMsg = "Gut gemacht! Du kennst die kritischen Gefahrenzonen unseres Planeten.";
+            else finalMsg = "Interessant, oder? Das Klima ist komplexer, als man oft denkt. Schau dir die Werte noch einmal genau an.";
+            
+            document.getElementById('feedback-text').innerText = finalMsg;
+            document.getElementById('result-summary').classList.remove('hidden');
+            document.getElementById('evaluate-btn').classList.add('hidden');
+            document.getElementById('reset-btn').classList.remove('hidden');
+            
+            // Scroll to bottom
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+
+        function resetQuiz() {
+            document.getElementById('result-summary').classList.add('hidden');
+            document.getElementById('reset-btn').classList.add('hidden');
+            document.getElementById('evaluate-btn').classList.remove('hidden');
+            document.getElementById('score-display').innerText = "Punkte: 0";
+            renderElements();
+        }
+    </script>
+</body>
+</html>
